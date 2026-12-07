@@ -1,0 +1,29 @@
+# 依赖与构建产物
+node_modules/
+dist/
+dist-electron/
+release/
+
+# 运行期容器目录（由打包脚本生成，非源码）
+app/
+
+# 早期试验留下的服务端脚手架碎片（引用不存在的数据层，未纳入构建）
+server/
+
+# 本地运行/测试产物
+artifacts/
+.tmp/
+.workbuddy/
+.dsh-tool-vision/
+
+# 本地杂项
+演示文稿1.pptx
+*.log
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+
+# 环境与密钥
+.env
+.env.*

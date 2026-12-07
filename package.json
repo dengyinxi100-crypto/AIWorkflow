@@ -1,0 +1,63 @@
+{
+  "name": "aiworkflow",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI 全栈自动化工作流引擎",
+  "main": "dist-electron/shell/main.js",
+  "scripts": {
+    "dev": "npm run build:electron && concurrently -k \"vite\" \"wait-on tcp:5173 && cross-env NODE_ENV=development ELECTRON_RENDERER_URL=http://localhost:5173 node scripts/electron.cjs .\"",
+    "build": "npm run typecheck && npm run build:renderer && npm run build:electron",
+    "build:renderer": "vite build",
+    "build:electron": "tsc -p tsconfig.electron.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.electron.json --noEmit",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "test:ui": "npm run build && node scripts/electron.cjs tests/electron-smoke.cjs",
+    "test:real": "npm run build && node scripts/electron.cjs tests/real-ai-smoke.cjs",
+    "test:shell": "npm run build && npm run stage:app && node scripts/electron.cjs tests/shell-driver-smoke.cjs",
+    "start": "node scripts/electron.cjs .",
+    "stage:app": "node scripts/stage-app.cjs",
+    "pack": "npm run build && electron-builder --win portable && node scripts/stage-app.cjs release/package",
+    "pack:dir": "npm run build && electron-builder --dir && node scripts/stage-app.cjs release/package/win-unpacked",
+    "test:packaged": "node tests/packaged-smoke.cjs"
+  },
+  "build": {
+    "appId": "com.yourname.aiworkflow",
+    "productName": "AIWorkflow",
+    "directories": {
+      "output": "release/package"
+    },
+    "electronDist": "node_modules/electron/dist",
+    "files": [
+      "dist-electron/shell/**/*",
+      "dist-electron/shared/ipc.js",
+      "package.json",
+      "!node_modules/**/*"
+    ],
+    "win": {
+      "target": "portable",
+      "artifactName": "${productName}-${version}-portable.${ext}",
+      "icon": "build/icon.ico"
+    },
+    "asar": true
+  },
+  "dependencies": {
+    "playwright-core": "^1.65.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "concurrently": "^10.1.0",
+    "cross-env": "^10.1.0",
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "wait-on": "^9.5.1"
+  }
+}
+
